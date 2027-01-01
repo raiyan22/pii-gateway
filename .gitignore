@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+
+# Local scratch and downloaded eval data (see eval/README.md)
+.tmp/
+eval/data/*
+!eval/data/.gitkeep
+
+.env

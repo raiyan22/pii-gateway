@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pii-gateway"
+version = "0.1.0"
+description = "An OpenAI-compatible proxy that swaps PII for keyed placeholders before the model sees it, and restores it in the answer."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Md Raiyanul Islam" }]
+license = { file = "LICENSE" }
+keywords = ["pii", "redaction", "llm", "privacy", "ai-security", "gliner"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = ["phonenumbers>=8.13"]
+
+[project.optional-dependencies]
+ner = ["gliner>=0.2.13", "sentencepiece>=0.1.99"]
+eval = ["datasets>=2.18"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+pii-gateway = "pii_gateway.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pii_gateway = ["py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["model: needs the GLiNER model downloaded (slow; deselect with -m 'not model')"]
